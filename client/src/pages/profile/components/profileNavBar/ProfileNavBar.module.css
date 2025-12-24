@@ -1,0 +1,55 @@
+.profileNavBar {
+    padding: 60px;
+    max-width: 300px;
+    height: 1000px;
+    box-shadow: 1px 0px 1px 0px rgba(0, 0, 0, 0.25);
+}
+
+.profileInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.imageContainer img {
+    width: 163px;
+    height: 163px;
+    border-radius: 82px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.nameContainer {
+    max-width: 160px;
+    margin-top: 20px;
+    word-break: break-all;
+    text-overflow: ellipsis;
+    white-space: normal;
+    text-align: center; 
+}
+
+.navContainer {
+    margin-top: 120px;
+}
+
+.navContainer h1 {
+    margin-bottom: 60px;
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.navBar ul {
+    list-style: none;
+}
+
+.navBar li {
+    margin-bottom: 30px;
+}
+
+.navBar a {
+    margin-bottom: 30px;
+    outline: none;
+    text-decoration: none;
+    font-size: 18px;
+    color: #000000;
+}

@@ -1,0 +1,139 @@
+.content {
+    width: 100%;
+}
+
+.heading {
+    margin-bottom: 120px;
+}
+
+.heading h1 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #0A3A41;
+}
+
+.line {
+    width: 100%;
+    height: 2px;
+    background: #D9D9D9;
+}
+
+.form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 48px;
+    margin-top: 32px;
+    max-width: 800px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.formGroup label {
+    font-size: 16px;
+    color: #000;
+    margin-bottom: 20px;
+}
+
+.formGroup input,
+.formGroup textarea {
+    border: none;
+    border-bottom: 1px solid #ccc;
+    padding: 6px 0;
+    font-size: 16px;
+    background: transparent;
+    outline: none;
+    resize: none;
+}
+
+.formGroup textarea {
+    min-height: 60px;
+}
+
+.buttonContainer {
+    grid-column: 1 / 3;
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 20px;
+}
+
+.form button {
+    background-color: #4A5A89;
+    color: #fff;
+    font-size: 16px;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.form button:hover {
+    background-color: #3a4973;
+}
+
+.cardContainer {
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modalContent {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.modalActions {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.modalActions button {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.modalActions button:nth-child(1) {
+    background-color: #28a745;
+    color: #000;
+}
+
+.modalActions button:nth-child(2) {
+    background-color: #dc3545;
+    color: white;
+}
+
+.modalActions button:nth-child(3) {
+    background-color: #6c757d;
+    color: white;
+}

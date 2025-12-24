@@ -1,0 +1,128 @@
+#image: node:latest
+
+#services:
+#  - postgres:latest
+
+#cache:
+#  paths:
+#    - node_modules/
+
+#test_async:
+#  script:
+#    - npm install
+#    - node ./specs/start.js ./specs/async.spec.js
+
+#test_db:
+#  script:
+#    - npm install
+#    - node ./specs/start.js ./specs/db-postgres.spec.js
+
+variables:
+ VITE_REACT_APP_API_URL: https://vetclinic.iextrem.com
+ DEPLOY_DIR: "./"
+ LOG: $DEPLOY_DIR/deploy.log
+ SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
+ GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
+
+
+stages:
+  - check
+  - test
+  - deploy
+
+
+before_script:
+  - echo "Before script section"
+
+after_script:
+  - echo "After script section"
+
+check-lint-server:
+  image: node:24-alpine
+  stage: check
+  script:
+    - cd server
+    - npm i
+    - npm run lint
+  allow_failure: false    
+
+check-prettier-server:
+  image: node:24-alpine
+  stage: check
+  script:
+    - cd server
+    - npm i
+    - npm run prettier:check
+  allow_failure: false    
+
+
+test-server:
+  image: node:24-alpine
+  stage: test
+  script:
+    - cd server
+    - npm i
+    - npm test
+  artifacts:
+    paths:
+      - server/coverage/lcov.info # Make sure the coverage report is available for the next stage
+  allow_failure: false    
+
+
+sonarcloud-check:
+  stage: test
+  needs:
+    - test-server
+  image:
+    name: sonarsource/sonar-scanner-cli:latest
+    entrypoint: [""]
+  cache:
+    key: "${CI_JOB_NAME}"
+    paths:
+      - .sonar/cache
+  script:
+    - cat sonar-project.properties
+    - sonar-scanner
+  # only:
+    # - merge_requests
+    # - main
+    # - dev  
+  allow_failure: true    
+
+
+deploy:
+  tags:
+    - serv57
+    - vetclinic
+    - shell
+  stage: deploy
+  only:
+    - main
+  script:
+    - echo $LOG
+    - echo "****** Strting Deploy" | tee $LOG
+    - date | tee -a $LOG
+    - git log -10 | tee -a $LOG
+    - node -v
+    - nvm -v
+    - npm -v
+    - echo Build Clinet
+    - cd client
+    - echo "****** Start NPM build"  | tee -a $LOG
+    - npm i 2>&1 | tee -a $LOG
+    - npm run build 2>&1 | tee -a $LOG
+    - cd ..
+    - echo Build Server
+    - cd server
+    - echo "****** Start NPM build"  | tee -a $LOG
+    - npm i 2>&1 | tee -a $LOG
+    - cd ..
+    - ~/sites/vetclinic/start_deploy.sh
+#    - cp -r dist/* /srv/sites/vetclinic.iextrem.com/public  2>&1 | tee -a $LOG
+#    - cp -r ./start_java.sh $DEPLOY_DIR  2>&1 | tee -a $LOG
+#    - echo "****** Restart card-game.service" | tee -a $LOG
+#    - sudo /bin/systemctl restart card-game
+#    - /bin/systemctl status card-game | tee -a $LOG
+    # - /home/gitlab-runner/builds/vetclinic/deploy.sh
+    - echo "****** Done" | tee -a $LOG
+    - sleep 5

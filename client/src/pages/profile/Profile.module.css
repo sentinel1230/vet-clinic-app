@@ -1,0 +1,8 @@
+.profile {
+    display: flex;
+}
+
+.outletContentContainer {
+    flex: 1;
+    padding: 60px 52px 0 52px;
+}

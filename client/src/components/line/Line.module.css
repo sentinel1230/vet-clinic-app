@@ -1,0 +1,13 @@
+.line {
+  margin-top: 80px;
+  width: 90%;
+  height: 1px;
+
+  background: rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 768px) {
+  .line {
+    margin-top: 40px;
+  }
+}

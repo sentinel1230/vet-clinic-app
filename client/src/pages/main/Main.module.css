@@ -1,0 +1,100 @@
+.slider {
+  height: 600px;
+  position: relative;
+}
+
+.backgroundImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(50%);
+}
+
+.content {
+  margin: 380px 0 0 60px;
+  position: absolute;
+  top: 0;
+}
+
+.content h1 {
+  color: #ffffff;
+  font-size: 64px;
+}
+
+.content button {
+  margin-top: 25px;
+  padding: 12px 60px 12px 60px;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  background: transparent;
+  border: 3px solid #ffffff;
+  border-radius: 50vh;
+  color: #ffffff;
+}
+
+.about {
+  margin-top: 80px;
+}
+
+.aboutUs,
+.textContainer {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.aboutUs h2 {
+  font-size: 36px;
+  font-weight: 300;
+}
+
+.location {
+  margin-top: 180px;
+  padding: 0 60px;
+  overflow: hidden;
+}
+
+.textContainer h2 {
+  font-size: 36px;
+  font-weight: 300;
+}
+
+@media (max-width: 768px) {
+  .slider {
+    height: 400px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .content {
+    margin: 200px 0 0 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .content h1 {
+    font-size: 36px;
+  }
+  
+  .content button {
+    margin-top: 30px;
+    padding: 9px 54px 9px 54px;
+    font-size: 16px;
+    border: 2px solid #ffffff;
+  }
+
+  .about {
+    margin-top: 40px;
+  }
+  
+  .aboutUs h2 {
+    font-size: 28px;
+  }
+  
+  .aboutContent {
+    margin-top: 40px;
+    gap: 40px;
+  }
+}

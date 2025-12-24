@@ -1,0 +1,26 @@
+.spinnerContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spinner {
+  width: 11vh;
+  height: 11vh;
+  animation: spin 0.5s linear infinite;
+}
+
+.textContainer {
+  margin-top: 4vh;
+}
+
+.text {
+    font-size: 2.5vh;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+    transform-origin: center;
+  }
+}

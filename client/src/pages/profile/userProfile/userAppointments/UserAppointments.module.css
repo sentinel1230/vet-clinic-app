@@ -1,0 +1,127 @@
+.content {
+  padding: 40px;
+  background-color: #f9f9f9;
+}
+
+.heading {
+  margin-bottom: 60px;
+}
+
+.heading h1 {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #0a3a41;
+}
+
+.line {
+  width: 100%;
+  height: 2px;
+  background: #d9d9d9;
+}
+
+.section {
+  margin-bottom: 24px;
+}
+
+.section label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #222;
+}
+
+.section select,
+.section input[type="date"],
+.section textarea {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #333;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.section select:focus,
+.section input[type="date"]:focus,
+.section textarea:focus {
+  outline: none;
+  border-color: #0a3a41;
+  box-shadow: 0 0 0 2px rgba(10, 58, 65, 0.15);
+}
+
+.section textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+button {
+  padding: 12px 24px;
+  background-color: #0a3a41;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #094048;
+}
+
+.error {
+  background-color: #ffecec;
+  color: #a30000;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #f5c2c2;
+  font-size: 14px;
+}
+
+.appointmentList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.appointmentItem {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease;
+}
+
+.appointmentItem:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.appointmentItem div {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #444;
+}
+
+.deleteButton {
+  margin-top: 12px;
+  padding: 8px 16px;
+  background-color: #e74c3c;
+  color: #030714;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.deleteButton:hover {
+  background-color: #c0392b;
+}
